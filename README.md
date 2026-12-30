@@ -7,8 +7,10 @@ A lightweight portfolio site for Ekemini Ekwere, focused on product design and f
 The site is an intentionally small, dependency-free HTML, CSS, and JavaScript project. It currently includes:
 
 - A dark editorial visual system
-- Responsive desktop and mobile navigation
-- A mobile hamburger menu with social icon slots
+- A fixed bottom navigation frame on desktop and mobile
+- A mobile hamburger menu that opens as an inset bottom-sheet modal with a blurred backdrop
+- Social icon slots that remain in the mobile navigation frame
+- Work filters for All, Mobile Apps, UI Components, and Case Study
 - Structured work and lab sections ready for future case studies
 - A process section and interactive hanging portfolio pass
 

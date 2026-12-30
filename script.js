@@ -45,6 +45,11 @@ mobileMenu.addEventListener('toggle', () => {
   });
 });
 nav.addEventListener('click', (event) => {
+  if (mobileNav.matches && mobileMenu.open && event.target === nav) {
+    mobileMenu.open = false;
+    menuToggle.focus();
+    return;
+  }
   if (!mobileMenu.open || !event.target.closest('a')) return;
   mobileMenu.open = false;
   menuToggle.focus();
@@ -199,31 +204,31 @@ const work = projects.filter((project) => project.section !== 'lab');
 const experiments = projects.filter((project) => project.section === 'lab');
 const workGrid = document.querySelector('.work .project-grid');
 const filters = document.querySelector('.filters');
-const categories = [...new Set(work.map((project) => project.category).filter(Boolean))];
+const emptyState = document.querySelector('.empty-state');
+const emptyStateCopy = emptyState.querySelector('p');
 
 if (work.length) {
-  document.querySelector('.empty-state').hidden = true;
   workGrid.replaceChildren(...work.map(projectCard));
+  emptyState.hidden = true;
 }
 
-if (categories.length > 1) {
-  filters.hidden = false;
-  [null, ...categories].forEach((category) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = category ?? 'All';
-    button.setAttribute('aria-pressed', String(category === null));
-    button.addEventListener('click', () => {
-      const shown = category === null ? work : work.filter((project) => project.category === category);
-      workGrid.replaceChildren(...shown.map(projectCard));
-      filters.querySelectorAll('button').forEach((filter) => {
-        filter.setAttribute('aria-pressed', String(filter === button));
-      });
-      document.querySelector('#work-status').textContent = shown.length + (shown.length === 1 ? ' project shown' : ' projects shown');
+filters.querySelectorAll('[data-filter]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const category = button.dataset.filter;
+    const shown = category === 'all' ? work : work.filter((project) => project.category === category);
+    workGrid.replaceChildren(...shown.map(projectCard));
+    filters.querySelectorAll('[data-filter]').forEach((filter) => {
+      filter.setAttribute('aria-pressed', String(filter === button));
     });
-    filters.append(button);
+    if (shown.length) {
+      emptyState.hidden = true;
+    } else {
+      emptyState.hidden = false;
+      emptyStateCopy.textContent = category === 'all' ? 'Case studies are in progress.' : `No ${category} projects yet.`;
+    }
+    document.querySelector('#work-status').textContent = shown.length + (shown.length === 1 ? ' project shown' : ' projects shown');
   });
-}
+});
 
 if (experiments.length) {
   const labGrid = document.querySelector('.lab-grid');
