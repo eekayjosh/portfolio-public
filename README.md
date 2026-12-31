@@ -7,12 +7,13 @@ A Next.js portfolio site for Ekemini Ekwere, focused on product design and front
 The site is built with Next.js, React, and TypeScript. It currently includes:
 
 - A dark editorial visual system
-- A fixed bottom navigation frame on desktop and mobile
-- A mobile hamburger menu that opens as an inset bottom-sheet modal with a blurred backdrop
+- A fixed navigation frame on desktop and mobile
+- Home, About, Work, Lab, and Contact navigation with a moving active pill
+- A mobile Vuesax menu icon that opens an inset bottom-sheet modal with a blurred backdrop
 - Social icon slots that remain in the mobile navigation frame
 - Work filters for All, Mobile Apps, UI Components, and Case Study
 - Structured work and lab sections ready for future case studies
-- A process section and interactive hanging portfolio pass
+- A process section and centered contact footer
 
 The App Router foundation gives us a path to add typed case-study routes, CMS content, optimized images, metadata, and richer interactions without replacing the current design.
 
@@ -40,5 +41,9 @@ Project entries are defined in `content.ts`. Add a typed project object there wh
 - `app/globals.css` — visual system and responsive layout
 - `components/portfolio.tsx` — interactive portfolio UI
 - `content.ts` — typed editable site content
-- `public/assets/icons/` — local interface and social icons
+- `public/assets/icons/` — local Vuesax interface icons and brand-specific social icons
+
+## Icon source
+
+The [local icon system]() is the source of truth for interface icons. Use its outline assets, export them as local SVGs in `public/assets/icons/`, and size icons beside text to the text line height. Brand marks for Contra, X, and LinkedIn remain separate brand assets.
 
