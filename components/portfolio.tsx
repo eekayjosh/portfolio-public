@@ -285,11 +285,6 @@ export default function Portfolio() {
             <summary className="nav-toggle" aria-label="Navigation menu">
               <Icon src={menuOpen ? '/assets/icons/close.svg' : '/assets/icons/vuesax-menu.svg'} size={18} className="nav-menu-icon" />
             </summary>
-            <div className="mobile-links">
-              {navSections.map((id) => (
-                <a key={id} href={`#${id}`} aria-current={activeSection === id ? 'page' : undefined} onClick={() => { selectNavSection(id); closeMenu(); }}><Icon src={navIcons[id]} size={12} className="nav-icon" />{navLabels[id]}</a>
-              ))}
-            </div>
           </details>
           <div ref={navLinksRef} className="nav-links">
             <span className="nav-active-pill" aria-hidden="true" style={{ left: `${activePill.left}px`, width: `${activePill.width}px` }} />
@@ -299,6 +294,20 @@ export default function Portfolio() {
             {site.socials.map((social) => social.url ? <a key={social.label} href={social.url} aria-label={social.label}><img src={social.icon} alt="" width="16" height="16" /></a> : <span key={social.label} aria-hidden="true"><img src={social.icon} alt="" width="16" height="16" /></span>)}
           </div>
         </nav>
+        <button
+          className="mobile-backdrop"
+          type="button"
+          aria-label="Close navigation"
+          tabIndex={menuOpen ? 0 : -1}
+          onClick={closeMenu}
+        />
+        <div className={`mobile-links${menuOpen ? ' is-open' : ''}`} aria-hidden={!menuOpen}>
+          {navSections.map((id) => (
+            <a key={id} href={`#${id}`} aria-current={activeSection === id ? 'page' : undefined} tabIndex={menuOpen ? 0 : -1} onClick={() => { selectNavSection(id); closeMenu(); }}><Icon src={navIcons[id]} size={12} className="nav-icon" />{navLabels[id]}</a>
+          ))}
+          <div className="mobile-menu-divider" aria-hidden="true" />
+          <p className="mobile-menu-signoff">Eekay Josh · 2026</p>
+        </div>
       </header>
 
       <main id="top">
@@ -313,12 +322,12 @@ export default function Portfolio() {
                 <p className="hero-profile-role" aria-live="polite">{heroRoleDisplay}</p>
               </div>
             </div>
-            <div className="contact-meta"><time>{clock}</time></div>
+            <div className="contact-meta"><time>{clock}</time><span className="green-dot" aria-label="Available" /></div>
           </div>
           <h1 id="intro-title" className={`lead${heroReady ? ' is-lit' : ''}`} data-rise>I design interfaces and build them for the web. I like working through an idea from the first sketch to a prototype you can click, test, and use.</h1>
           <div className={`intro-support${heroReady ? ' is-lit' : ''}`} data-rise><HeroBody /></div>
           <div className={`intro-action${heroReady ? ' is-lit' : ''}`} data-rise>
-            <a className="button" href="#contact" aria-label="Get in touch"><RollText>GET IN TOUCH</RollText><span className="green-dot" aria-hidden="true" /></a>
+            <a className="button" href="#contact" aria-label="Get in touch"><RollText>GET IN TOUCH</RollText></a>
             <a className="button button-secondary" href="#about" aria-label="About me"><RollText>ABOUT ME</RollText></a>
           </div>
           <section
