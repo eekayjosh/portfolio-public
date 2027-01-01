@@ -570,7 +570,7 @@ button { font: inherit; }
     flex-direction: column;
     gap: 2px;
     width: calc(100vw - var(--menu-gutter) - var(--menu-gutter));
-    min-height: 390px;
+    min-height: 0;
     max-height: calc(100vh - 140px);
     padding: 22px 20px;
     overflow-y: auto;
@@ -597,9 +597,9 @@ button { font: inherit; }
   .mobile-links a { display: flex; align-items: center; min-height: 46px; padding-inline: 12px; border-radius: 12px; transition: color var(--duration-short) var(--ease-out-cubic), background-color var(--duration-short) var(--ease-out-cubic), box-shadow var(--duration-short) var(--ease-out-cubic); }
   .mobile-links a:hover, .mobile-links a:focus-visible { background: rgb(255 255 255 / 9%); }
   body:has(.mobile-menu[open]) { overflow: hidden; }
-  .site-nav::before {
+  .site-header::before {
     position: fixed;
-    z-index: -1;
+    z-index: 1;
     inset: 0;
     background: rgb(0 0 0 / 38%);
     backdrop-filter: blur(0);
@@ -612,7 +612,7 @@ button { font: inherit; }
   .site-nav:has(.mobile-menu[open]) {
     z-index: 5;
   }
-  .site-nav:has(.mobile-menu[open])::before {
+  .site-header:has(.mobile-menu[open])::before {
     backdrop-filter: blur(10px);
     opacity: 1;
     visibility: visible;
