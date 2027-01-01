@@ -20,6 +20,16 @@ const navLabels: Record<(typeof navSections)[number], string> = {
   contact: 'Contact',
 };
 
+const heroRoles = [
+  'Product designer.',
+  'Frontend developer.',
+  'Interface thinker.',
+] as const;
+
+const heroBodyWords = [
+  'I’m', 'building', 'a', 'collection', 'of', 'case', 'studies', 'and', 'small', 'experiments', 'that', 'show', 'what', 'goes', 'into', 'the', 'work.',
+];
+
 const collaborators = [
   { name: 'Client 01', mark: '01', avatar: 'https://i.pravatar.cc/96?img=12', type: 'Product design', detail: 'A future case study about the product decisions and interface work.', shots: ['Product', 'Flow', 'System'] },
   { name: 'Client 02', mark: '02', avatar: 'https://i.pravatar.cc/96?img=32', type: 'UX direction', detail: 'A future case study about making a complex flow easier to use.', shots: ['Home', 'Journey', 'Detail'] },
@@ -31,21 +41,59 @@ function Icon({ src, size = 24, className = '' }: { src: string; size?: number; 
   return <img className={`icon${className ? ` ${className}` : ''}`} src={src} alt="" width={size} height={size} />;
 }
 
+function RollText({ children }: { children: string }) {
+  return (
+    <span className="button-label" aria-hidden="true">
+      {Array.from(children).map((character, index) => (
+        <span className="button-letter" key={`${character}-${index}`} style={{ '--letter-index': index } as CSSProperties}>
+          <span>{character === ' ' ? '\u00a0' : character}</span>
+          <span>{character === ' ' ? '\u00a0' : character}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function HeroBody() {
+  return (
+    <div className="intro-support-copy">
+      <p>
+        <span className="hero-keep">My focus is product design and frontend development.</span>{' '}
+        {heroBodyWords.map((word, index) => (
+          <span className="hero-soft" key={`${word}-${index}`} style={{ '--word-index': index } as CSSProperties}>{word} </span>
+        ))}
+      </p>
+      <p>
+        <span className="hero-keep">I like working through an idea</span>{' '}
+        <span className="hero-soft" style={{ '--word-index': heroBodyWords.length } as CSSProperties}>from </span>
+        <span className="hero-soft" style={{ '--word-index': heroBodyWords.length + 1 } as CSSProperties}>the </span>
+        <span className="hero-soft" style={{ '--word-index': heroBodyWords.length + 2 } as CSSProperties}>first </span>
+        <span className="hero-soft" style={{ '--word-index': heroBodyWords.length + 3 } as CSSProperties}>sketch </span>
+        <span className="hero-soft" style={{ '--word-index': heroBodyWords.length + 4 } as CSSProperties}>to </span>
+        <span className="hero-keep">a prototype you can click, test, and use.</span>
+      </p>
+    </div>
+  );
+}
+
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className={`project-card${project.tone ? ` project-card--${project.tone}` : ''}`}>
-      {project.coverImage ? <img src={project.coverImage} alt={project.coverAlt || ''} loading="lazy" /> : <div className="project-cover" aria-hidden="true"><span>{project.title}</span></div>}
-      <div className="project-details">
-        <h3>{project.title}</h3>
-        <span className="project-category">{project.category}</span>
-        {project.description && <p>{project.description}</p>}
-        {project.url && (
-          <a className="icon-link" href={project.url} aria-label={`View ${project.title}`}>
-            View project <Icon src="/assets/icons/vuesax-export.svg" />
-          </a>
-        )}
-      </div>
-    </article>
+    <div className="project-card-wrap">
+      <article className={`project-card${project.tone ? ` project-card--${project.tone}` : ''}`}>
+        {project.coverImage ? <img src={project.coverImage} alt={project.coverAlt || ''} loading="lazy" /> : <div className="project-cover" aria-hidden="true"><span>{project.title}</span></div>}
+        <div className="project-details">
+          <h3>{project.title}</h3>
+          <span className="project-category">{project.category}</span>
+          {project.description && <p>{project.description}</p>}
+          {project.tags?.length ? <div className="project-tags" aria-label={`${project.title} tags`}>{project.tags.map((tag) => <span className="project-tag" key={tag}>{tag}</span>)}</div> : null}
+          {project.url && (
+            <a className="icon-link" href={project.url} aria-label={`View ${project.title}`}>
+              <RollText>View project</RollText> <Icon src="/assets/icons/vuesax-export.svg" />
+            </a>
+          )}
+        </div>
+      </article>
+    </div>
   );
 }
 
@@ -55,6 +103,7 @@ export default function Portfolio() {
   const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>('all');
   const [clock, setClock] = useState('');
   const [heroReady, setHeroReady] = useState(false);
+  const [heroRoleDisplay, setHeroRoleDisplay] = useState<string>(heroRoles[0]);
   const [focusedCollaborator, setFocusedCollaborator] = useState<number | null>(null);
   const activeSectionLock = useRef<(typeof navSections)[number] | null>(null);
   const activeSectionUnlockTimer = useRef<number | null>(null);
@@ -84,10 +133,42 @@ export default function Portfolio() {
     return () => window.clearInterval(timer);
   }, []);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
+    const scrambleCharacters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    let roleIndex = 0;
+    let scrambleTimer = 0;
+    let cycleTimer = 0;
+    const cycleRole = () => {
+      const nextIndex = (roleIndex + 1) % heroRoles.length;
+      const nextRole = heroRoles[nextIndex];
+      roleIndex = nextIndex;
+      let step = 0;
+      window.clearInterval(scrambleTimer);
+      scrambleTimer = window.setInterval(() => {
+        step += 1;
+        setHeroRoleDisplay(Array.from(nextRole, (character, index) => {
+          if (character === ' ' || index < step) return character;
+          return scrambleCharacters[(index + step) % scrambleCharacters.length];
+        }).join(''));
+        if (step >= nextRole.length) {
+          window.clearInterval(scrambleTimer);
+          setHeroRoleDisplay(nextRole);
+        }
+      }, 34);
+      cycleTimer = window.setTimeout(cycleRole, 3200);
+    };
+    cycleTimer = window.setTimeout(cycleRole, 3200);
+
+    return () => {
+      window.clearTimeout(cycleTimer);
+      window.clearInterval(scrambleTimer);
+    };
+  }, []);
+
+  useEffect(() => {
     const updateActivePill = () => {
       const navLinks = navLinksRef.current;
-      const activeItem = navItemRefs.current[navSections.indexOf(activeSection)];
+      const activeItem = navLinks?.querySelectorAll<HTMLAnchorElement>(':scope > a')[navSections.indexOf(activeSection)];
       if (!navLinks || !activeItem) return;
       const navRect = navLinks.getBoundingClientRect();
       const itemRect = activeItem.getBoundingClientRect();
@@ -95,8 +176,14 @@ export default function Portfolio() {
     };
 
     updateActivePill();
+    const frame = window.requestAnimationFrame(updateActivePill);
+    const retry = window.setTimeout(updateActivePill, 0);
     window.addEventListener('resize', updateActivePill);
-    return () => window.removeEventListener('resize', updateActivePill);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(retry);
+      window.removeEventListener('resize', updateActivePill);
+    };
   }, [activeSection]);
 
   useEffect(() => {
@@ -217,12 +304,23 @@ export default function Portfolio() {
       <main id="top">
         <section className="intro narrow" id="about" aria-labelledby="intro-title">
           <div className={`intro-meta${heroReady ? ' is-lit' : ''}`} data-rise>
-            <div className="identity"><span className="monogram" aria-hidden="true">EE</span><span>Ekemini Ekwere</span></div>
+            <div className="hero-profile">
+              <button className="hero-avatar" type="button" aria-label="Ekemini Ekwere profile">
+                <span aria-hidden="true">EE</span>
+              </button>
+              <div className="hero-profile-copy">
+                <p className="hero-profile-name">Ekemini Ekwere <span className="verified-mark" aria-label="Verified">✓</span></p>
+                <p className="hero-profile-role" aria-live="polite">{heroRoleDisplay}</p>
+              </div>
+            </div>
             <div className="contact-meta"><time>{clock}</time></div>
           </div>
           <h1 id="intro-title" className={`lead${heroReady ? ' is-lit' : ''}`} data-rise>I design interfaces and build them for the web. I like working through an idea from the first sketch to a prototype you can click, test, and use.</h1>
-          <p className={`intro-support${heroReady ? ' is-lit' : ''}`} data-rise>My focus is product design and frontend development. I’m building a collection of case studies and small experiments that show what goes into the work.</p>
-          <div className={`intro-action${heroReady ? ' is-lit' : ''}`} data-rise><a className="button" href="#contact">Get in touch <span className="green-dot" aria-hidden="true" /></a></div>
+          <div className={`intro-support${heroReady ? ' is-lit' : ''}`} data-rise><HeroBody /></div>
+          <div className={`intro-action${heroReady ? ' is-lit' : ''}`} data-rise>
+            <a className="button" href="#contact" aria-label="Get in touch"><RollText>GET IN TOUCH</RollText><span className="green-dot" aria-hidden="true" /></a>
+            <a className="button button-secondary" href="#about" aria-label="About me"><RollText>ABOUT ME</RollText></a>
+          </div>
           <section
             ref={collaboratorsRef}
             className={`collaborators${focusedCollaborator !== null ? ' has-focus' : ''}${heroReady ? ' is-lit' : ''}`}
@@ -242,7 +340,9 @@ export default function Portfolio() {
                   aria-label={`Show details for ${collaborator.name}`}
                   aria-pressed={focusedCollaborator === index}
                   onPointerDown={() => setFocusedCollaborator(index)}
+                  onPointerEnter={() => setFocusedCollaborator(index)}
                   onMouseEnter={() => setFocusedCollaborator(index)}
+                  onMouseOver={() => setFocusedCollaborator(index)}
                   onFocus={() => setFocusedCollaborator(index)}
                   onClick={() => setFocusedCollaborator((current) => current === index ? null : index)}
                 >

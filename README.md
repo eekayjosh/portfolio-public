@@ -14,6 +14,9 @@ The site is built with Next.js, React, and TypeScript. It currently includes:
 - Work filters for All, Mobile Apps, UI Components, and Case Study
 - Structured work and lab sections ready for future case studies
 - A process section and centered contact footer
+- A profile row with a verified name mark and rotating, scrambling role text
+- A focused hero copy interaction that softens supporting words while keeping key phrases prominent
+- A responsive hero text column capped at 620px on desktop, with normal letter spacing for readable copy
 
 The App Router foundation gives us a path to add typed case-study routes, CMS content, optimized images, metadata, and richer interactions without replacing the current design.
 
@@ -43,7 +46,7 @@ Project entries are defined in `content.ts`. Add a typed project object there wh
 - `content.ts` — typed editable site content
 - `public/assets/icons/` — local Vuesax interface icons and brand-specific social icons
 
-## Icon source
+## Icon system
 
-The [local icon system]() is the source of truth for interface icons. Use its outline assets, export them as local SVGs in `public/assets/icons/`, and size icons beside text to the text line height. Brand marks for Contra, X, and LinkedIn remain separate brand assets.
+Interface icons are maintained as local outline SVGs in `public/assets/icons/` and are sized beside text to the text line height. Brand marks remain separate local assets.
 
