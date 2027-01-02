@@ -16,6 +16,7 @@ The site is built with Next.js, React, and TypeScript. It currently includes:
 - A process section and centered contact footer
 - A profile row with a verified name mark and rotating, scrambling role text
 - A focused hero copy interaction that softens supporting words while keeping key phrases prominent
+- Live time and responsive button interactions
 - A responsive hero text column capped at 620px on desktop, with normal letter spacing for readable copy
 
 The App Router foundation gives us a path to add typed case-study routes, CMS content, optimized images, metadata, and richer interactions without replacing the current design.
@@ -44,7 +45,7 @@ Project entries are defined in `content.ts`. Add a typed project object there wh
 - `app/globals.css` — visual system and responsive layout
 - `components/portfolio.tsx` — interactive portfolio UI
 - `content.ts` — typed editable site content
-- `public/assets/icons/` — local Vuesax interface icons and brand-specific social icons
+- `public/assets/icons/` — local Vuesax linear interface icons and brand-specific social icons
 
 ## Icon system
 

@@ -55,8 +55,10 @@ function RollText({ children }: { children: string }) {
 }
 
 function HeroBody() {
+  const [isActive, setIsActive] = useState(false);
+
   return (
-    <div className="intro-support-copy">
+    <div className={`intro-support-copy${isActive ? ' is-active' : ''}`} onClick={() => setIsActive((active) => !active)}>
       <p>
         <span className="hero-keep">My focus is product design and frontend development.</span>{' '}
         {heroBodyWords.map((word, index) => (
@@ -102,6 +104,7 @@ export default function Portfolio() {
   const [activeSection, setActiveSection] = useState<(typeof navSections)[number]>('top');
   const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>('all');
   const [clock, setClock] = useState('');
+  const [timeOpen, setTimeOpen] = useState(false);
   const [heroReady, setHeroReady] = useState(false);
   const [heroRoleDisplay, setHeroRoleDisplay] = useState<string>(heroRoles[0]);
   const [focusedCollaborator, setFocusedCollaborator] = useState<number | null>(null);
@@ -118,6 +121,7 @@ export default function Portfolio() {
   const work = useMemo(() => projects.filter((project) => project.section !== 'lab'), []);
   const experiments = useMemo(() => projects.filter((project) => project.section === 'lab'), []);
   const visibleWork = activeFilter === 'all' ? work : work.filter((project) => project.category === activeFilter);
+  const [clockTime, clockPeriod] = clock.split(' ');
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -322,12 +326,15 @@ export default function Portfolio() {
                 <p className="hero-profile-role" aria-live="polite">{heroRoleDisplay}</p>
               </div>
             </div>
-            <div className="contact-meta"><time>{clock}</time><span className="green-dot" aria-label="Available" /></div>
+            <div className="contact-meta"><span className={`time-popover-wrap${timeOpen ? ' is-open' : ''}`}><time aria-label={`${clock} · West Africa Time`} aria-expanded={timeOpen} tabIndex={0} onClick={() => setTimeOpen((open) => !open)} onBlur={() => setTimeOpen(false)}><span className="clock-period-stack" aria-hidden="true"><span className={clockPeriod === 'AM' ? 'is-active' : ''}>AM</span><span className={clockPeriod === 'PM' ? 'is-active' : ''}>PM</span></span><span className="clock-time">{clockTime}</span><span className="green-dot" aria-label="Available" /></time><span className="time-popover" role="tooltip"><span>{clock}</span><span>WAT · Africa/Lagos</span></span></span></div>
           </div>
           <h1 id="intro-title" className={`lead${heroReady ? ' is-lit' : ''}`} data-rise>I design interfaces and build them for the web. I like working through an idea from the first sketch to a prototype you can click, test, and use.</h1>
           <div className={`intro-support${heroReady ? ' is-lit' : ''}`} data-rise><HeroBody /></div>
           <div className={`intro-action${heroReady ? ' is-lit' : ''}`} data-rise>
-            <a className="button" href="#contact" aria-label="Get in touch"><RollText>GET IN TOUCH</RollText></a>
+            <a className="button button-primary" href="#contact" aria-label="Get in touch">
+              <RollText>GET IN TOUCH</RollText>
+              <span className="button-burst" aria-hidden="true"><span><Icon src="/assets/icons/vuesax-hierarchy-3.svg" size={14} /></span><span><Icon src="/assets/icons/vuesax-hierarchy-3.svg" size={14} /></span><span><Icon src="/assets/icons/vuesax-message-programming.svg" size={14} /></span><span><Icon src="/assets/icons/vuesax-message-programming.svg" size={14} /></span><span><Icon src="/assets/icons/vuesax-figma.svg" size={14} /></span><span><Icon src="/assets/icons/vuesax-figma.svg" size={14} /></span></span>
+            </a>
             <a className="button button-secondary" href="#about" aria-label="About me"><RollText>ABOUT ME</RollText></a>
           </div>
           <section
